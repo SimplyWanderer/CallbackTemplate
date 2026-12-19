@@ -1,0 +1,215 @@
+/* ==============================
+   GLOBAL
+============================== */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background-color: rgb(5, 5, 5);
+  font-family: Verdana, Geneva, Tahoma, sans-serif;
+  color: white;
+}
+
+/* ==============================
+   MAIN CONTENT
+============================== */
+
+.main-content {
+  flex: 1;
+  min-width: 0;
+
+  transition: margin-left 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ==============================
+   SEPARATOR
+============================== */
+
+.separator {
+  width: calc(100% - 24px);
+  height: 1px;
+  background: #333;
+  margin: 10px 12px;
+  flex-shrink: 0;
+}
+/* ==============================
+   REDUCED MOTION
+============================== */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+#presentation-text {
+  color: rgb(51, 51, 51);
+}
+
+.displayItem {
+  /* Same appearance as navigationItem */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  /* Copy the background, border, padding, and border-radius
+     values from your .navigationItem */
+
+  cursor: default;
+  pointer-events: none;
+  transition: none;
+}
+
+body {
+  opacity: 0;
+  animation: pageFadeIn 0.7s ease forwards;
+}
+
+body.fade-out {
+  animation: pageFadeOut 0.7s ease forwards;
+}
+
+@keyframes pageFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes pageFadeOut {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+.popup-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.7);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.popup-overlay.active {
+  display: flex;
+  opacity: 1;
+}
+
+.popup {
+  width: 420px;
+  max-width: calc(100% - 40px);
+  padding: 24px;
+  background: #101010;
+  border: 1px solid #292929;
+  border-radius: 12px;
+  color: white;
+  transform: scale(0.95);
+  transition: transform 0.25s ease;
+}
+
+.popup-overlay.active .popup {
+  transform: scale(1);
+}
+
+.popup-header,
+.popup-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.popup-header h2 {
+  margin: 0;
+  font-size: 20px;
+}
+
+.popup-close {
+  background: none;
+  border: none;
+  color: #aaa;
+  font-size: 25px;
+  cursor: pointer;
+}
+
+.popup p {
+  color: #999;
+  font-size: 14px;
+}
+
+.popup-footer {
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 25px;
+}
+
+.popup-footer button {
+  padding: 9px 16px;
+  border: 1px solid #333;
+  border-radius: 6px;
+  background: #1b1b1b;
+  color: white;
+  cursor: pointer;
+}
+
+.popup-footer .popup-confirm {
+  background: #2563eb;
+  border-color: #2563eb;
+}
+
+.input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+.input-group label {
+  color: #ddd;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.input-group input,
+.input-group textarea {
+  width: 100%;
+  padding: 11px 12px;
+  box-sizing: border-box;
+  background: #080808;
+  border: 1px solid #303030;
+  border-radius: 6px;
+  color: white;
+  font-family: inherit;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+.input-group input:focus,
+.input-group textarea:focus {
+  border-color: #3b82f6;
+}
+
+.input-group input::placeholder,
+.input-group textarea::placeholder {
+  color: #666;
+}
+
+.input-group textarea {
+  resize: vertical;
+  min-height: 80px;
+}

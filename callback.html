@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Callback</title>
+
+    <link rel="stylesheet" href="/css/styles.css" />
+    <link rel="stylesheet" href="/css/connectionResult.css" />
+
+    <!-- Project settings and title -->
+    <script src="/js/utils/projectSettings.js" defer></script>
+    <script src="/js/utils/title.js" defer></script>
+    <script src="/js/projectDescription.js" defer></script>
+
+    <!-- Result handling -->
+    <script src="/js/connectionResult.js" defer></script>
+
+    <!-- Icons handling -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="/js/icons.js"></script>
+  </head>
+
+  <body>
+    <!-- Main content -->
+    <main class="main-content">
+      <section class="connection-result">
+        <div class="result-card">
+          <div class="result-icon" id="resultIcon"></div>
+
+          <h1 id="resultTitle"></h1>
+
+          <p id="resultDescription" class="result-description"></p>
+
+          <div class="result-footer">
+            <span id="projectAuthor"></span>
+            <span id="projectSeparator">•</span>
+            <span id="projectName"></span>
+          </div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
